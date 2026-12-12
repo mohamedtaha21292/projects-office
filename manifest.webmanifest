@@ -1,0 +1,17 @@
+{
+  "name": "مكتب المشاريع · وحدة المناظير",
+  "short_name": "مكتب المشاريع",
+  "description": "مكتب مشاريع وحدة المناظير — كل مشروع في أوضة وروابطه على مكتبه.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#eef5f5",
+  "theme_color": "#0f5a63",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
