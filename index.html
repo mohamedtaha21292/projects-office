@@ -136,6 +136,28 @@ footer{margin-top:20px;text-align:center;font-size:10.5px;color:#9db0b3;font-wei
 .title-line{display:flex;align-items:center;gap:8px;justify-content:center}.title-line h1{margin:0}.headline .title-line .badge{display:grid;flex:0 0 32px;width:32px;height:32px;border-radius:10px}.title-line .badge svg{width:21px;height:21px}
 </style>
 <link rel="stylesheet" href="office-type.css">
+<style>
+@media(max-width:480px){
+ .app{padding:8px 10px 10px}
+ .headline{grid-template-columns:minmax(0,1fr) 96px;margin:0 1px 6px;gap:8px;padding:2px 4px 2px 2px}
+ .headline::after{width:96px;height:114px;border-radius:17px}
+ .scene{padding:8px;border-radius:20px}
+ .scene-bar{gap:6px;padding:0 1px 6px}
+ .scene-bar .count,.scene-bar .pill{padding:4px 9px;line-height:1.35;min-height:29px;align-content:center}
+ .floor{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .room{padding:3px 3px 0;border-radius:14px}
+ .room .art,.room .placeholder{width:min(100%,106px);height:106px;margin:0 auto}
+ .room .plate{padding:2px 1px 5px;gap:0}
+ .room .plate b{font-size:11.5px;line-height:1.35}
+ .room .plate i{font-size:9px;line-height:1.4;letter-spacing:0}
+ .room .num{top:5px;inset-inline-start:5px;min-width:20px;height:20px;font-size:10px}
+ .room-wrap>.pen{top:4px;inset-inline-end:4px;width:29px;height:29px;font-size:15px}
+ .add-room{min-height:40px;flex-direction:row;align-items:center;gap:7px;padding:3px;font-size:12px}
+ .add-room strong{font-size:18px}
+ .reset{margin:6px 1px 0;min-height:29px;padding:3px 9px;line-height:1.35}
+ footer{margin-top:7px;font-size:10px;line-height:1.55}
+}
+</style>
 </head>
 <body>
 <div class="app">
@@ -272,4 +294,4 @@ if(!state.night)$("scene").classList.add("day");
 paint();
 </script>
 </body>
-</html>
+  </html>
