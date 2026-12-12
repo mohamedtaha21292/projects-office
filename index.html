@@ -43,7 +43,10 @@ body{
   box-shadow:0 10px 22px rgba(15,90,99,.30),inset 0 1px 0 rgba(255,255,255,.25)
 }
 .headline h1{margin:0;font-size:24px;font-weight:800;color:var(--petrol);letter-spacing:-.3px;line-height:1.15}
-.headline p{margin:4px 0 0;font-size:13px;font-weight:600;color:var(--muted);line-height:1.5}
+.headline p{margin:4px 0 0;text-align:var(--credit-align,right);font-size:13px;font-weight:600;color:var(--muted);line-height:1.3}
+html[dir=ltr]{--credit-align:left}
+.headline .credit-name{font-weight:800;color:var(--petrol)}
+.headline .credit-role{margin-top:3px;font-size:11px}
 
 /* scene */
 .scene{
@@ -78,7 +81,7 @@ body{
 .scene.day .pill:hover{background:#fff}
 
 .floor{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;position:relative;z-index:2}
-@media(min-width:540px){.floor{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:540px){.floor{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .room{
   position:relative;display:flex;flex-direction:column;width:100%;padding:6px 6px 0;
@@ -145,8 +148,9 @@ footer{margin-top:20px;text-align:center;font-size:10.5px;color:#9db0b3;font-wei
       </svg>
     </div>
     <div>
-      <h1 id="title">مكتب المشاريع</h1>
-      <p id="subtitle">اضغط على أي أوضة تفتح مشروعها.</p>
+      <h1 id="title">مكتب مشاريع</h1>
+      <p class="credit-name" dir="ltr">MR.Mohamed Taha</p>
+      <p class="credit-role" dir="ltr">H.N - Endoscopy</p>
     </div>
   </div>
 
@@ -212,16 +216,19 @@ const qs=new URLSearchParams(location.search);
 const state={lang:qs.get("lang")==="en"?"en":"ar",night:qs.get("theme")!=="day"};
 const $=id=>document.getElementById(id);
 const T={
- ar:{title:"مكتب المشاريع",sub:"اضغط على أي أوضة تفتح مشروعها.",rooms:n=>`${num(n,true)} أوض`,theme:"ليل",day:"نهار",lang:"English",footer:"تصميم وتطوير محمد طه — جميع الحقوق محفوظة"},
- en:{title:"Projects Office",sub:"Tap any room to open its project.",rooms:n=>`${n} rooms`,theme:"Night",day:"Day",lang:"العربية",footer:"Designed & developed by Mohamed Taha — All rights reserved"}
+ ar:{title:"مكتب مشاريع",rooms:n=>`${num(n,true)} أوض`,theme:"ليل",day:"نهار",lang:"English",footer:"تصميم وتطوير محمد طه — جميع الحقوق محفوظة"},
+ en:{title:"Projects Office",rooms:n=>`${n} rooms`,theme:"Night",day:"Day",lang:"العربية",footer:"Designed & developed by Mohamed Taha — All rights reserved"}
 };
 const KEY='po_grid_v1';
 const assets=[...$('floor').querySelectorAll('a.room')];
-const defaults=assets.map((a,i)=>({slot:i,ar:a.querySelector('b').textContent,en:a.querySelector('i').textContent,url:a.href}));
+const order=[0,5,2,3,1,4];
+const defaults=order.map(slot=>({slot,ar:slot===2?'مستهلكات ERCP':assets[slot].querySelector('b').textContent,en:slot===2?'ERCP Consumables':assets[slot].querySelector('i').textContent,url:assets[slot].href}));
+const orderOf=r=>r.slot===null?order.length:order.indexOf(r.slot);
+const normalize=r=>({slot:r.slot,ar:r.slot===2&&r.ar==='ERCP'?'مستهلكات ERCP':r.ar,en:r.slot===2&&r.en==='ERCP'?'ERCP Consumables':r.en,url:link(r.url)});
 const copyDefaults=()=>defaults.map(o=>({...o}));
 const link=v=>{try{const t=String(v).trim();if(!/^https?:\/\//i.test(t))return '';const u=new URL(t);return ['https:','http:'].includes(u.protocol)&&!u.username&&!u.password?u.href:''}catch{return ''}};
 let rooms=copyDefaults(), editing=-1;
-try{const stored=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(stored))rooms=stored.filter(r=>r&&link(r.url)&&typeof r.ar==='string'&&typeof r.en==='string'&&(r.slot===null||Number.isInteger(r.slot)&&!!assets[r.slot])).map(r=>({...r,url:link(r.url)}));}catch{}
+try{const stored=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(stored))rooms=stored.filter(r=>r&&link(r.url)&&typeof r.ar==='string'&&typeof r.en==='string'&&(r.slot===null||Number.isInteger(r.slot)&&!!assets[r.slot])).map(normalize).sort((a,b)=>orderOf(a)-orderOf(b));}catch{}
 const L={ar:{add:'أضف أوضة',edit:'تعديل الأوضة',note:'الحفظ في المتصفح ده فقط حالياً.',ar:'الاسم العربي',en:'الاسم بالإنجليزي',url:'رابط المشروع',save:'حفظ',cancel:'إلغاء',remove:'مسح الأوضة',confirm:'تمسح الأوضة دي؟',reset:'رجّع الأصل',confirmReset:'ترجّع الأوض الست الأصلية وتمسح التعديلات؟',invalid:'اكتب الاسمين ورابط يبدأ بـ https:// أو http://.',storeError:'المتصفح ماقدرش يحفظ التعديل.'},en:{add:'Add room',edit:'Edit room',note:'Currently saved in this browser only.',ar:'Arabic name',en:'English name',url:'Project URL',save:'Save',cancel:'Cancel',remove:'Delete room',confirm:'Delete this room?',reset:'Restore original rooms',confirmReset:'Restore the six original rooms and discard edits?',invalid:'Enter both names and a link starting with https:// or http://.',storeError:'This browser could not save your edit.'}};
 const labels=()=>L[state.lang];
 const node=(tag,c,txt='')=>{const e=document.createElement(tag);e.className=c;e.textContent=txt;return e};
@@ -252,7 +259,7 @@ function paint(){
  const ar=state.lang==="ar",t=T[state.lang];
  document.documentElement.lang=ar?"ar":"en";
  document.documentElement.dir=ar?"rtl":"ltr";
- $("title").textContent=t.title;$("subtitle").textContent=t.sub;
+ $("title").textContent=t.title;$("scene").setAttribute("aria-label",t.title);
  $("count").textContent=t.rooms(rooms.length);
  $("themeLabel").textContent=state.night?t.day:t.theme;
  $("themeBtn").classList.toggle('to-day',state.night);
@@ -265,4 +272,4 @@ if(!state.night)$("scene").classList.add("day");
 paint();
 </script>
 </body>
-  </html>
+            </html>
