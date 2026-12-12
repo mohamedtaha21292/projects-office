@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f5a63">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="مكتب المشاريع">
+<title>مكتب المشاريع · وحدة المناظير</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<style>
+@font-face{font-family:Cairo;src:url(cairo-arabic.woff2) format("woff2");font-weight:200 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC7,U+10EC9-10EEE,U+10EF0-10EFF,U+1EE00-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:Cairo;src:url(cairo-latin.woff2) format("woff2");font-weight:200 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  --petrol:#0f5a63; --petrol-2:#14707c; --deep:#0a2f36; --ink:#123c42;
+  --muted:#6d8388; --line:#ddeaea; --bg:#eef5f5; --card:#ffffff;
+  --accent:#2fb6a6; --gold:#d8b371;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(120% 60% at 50% 0%,#f7fbfb 0%,var(--bg) 45%,#e4efef 100%);
+  color:var(--ink);font-family:Cairo,"Noto Sans Arabic",system-ui,-apple-system,sans-serif;
+  font-weight:600;-webkit-font-smoothing:antialiased;
+}
+.app{max-width:760px;margin:0 auto;padding:14px 14px 30px}
+
+/* ---- brand strip ---- */
+.brand{margin:0 0 14px}
+.brand img{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 8px 22px rgba(10,47,54,.14)}
+
+/* ---- headline ---- */
+.headline{display:flex;align-items:center;gap:12px;margin:0 2px 14px}
+.headline .badge{
+  flex:none;display:grid;place-items:center;width:50px;height:50px;border-radius:16px;
+  background:linear-gradient(150deg,var(--petrol-2),var(--petrol));color:#eafaf8;
+  box-shadow:0 8px 18px rgba(15,90,99,.28)
+}
+.headline h1{margin:0;font-size:23px;font-weight:800;color:var(--petrol);letter-spacing:-.2px}
+.headline p{margin:3px 0 0;font-size:12.5px;font-weight:600;color:var(--muted)}
+
+/* ---- the office ---- */
+.scene{
+  position:relative;border-radius:24px;padding:11px;
+  background:linear-gradient(165deg,#0b2b31 0%,#123c42 55%,#081f24 100%);
+  box-shadow:0 18px 40px rgba(8,31,36,.32),inset 0 1px 0 rgba(255,255,255,.08);
+  overflow:hidden;
+}
+.scene::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(70% 45% at 50% 0%,rgba(255,214,140,.12),transparent 70%);
+  transition:opacity .35s
+}
+.scene.day{background:linear-gradient(165deg,#e8f1ef 0%,#d7e6e4 55%,#c8dcda 100%)}
+.scene.day::after{opacity:0}
+.scene-bar{display:flex;align-items:center;gap:8px;padding:2px 4px 10px;position:relative;z-index:2}
+.scene-bar .count{
+  font-size:11.5px;color:#bfe2de;border:1px solid rgba(255,255,255,.16);
+  padding:5px 10px;border-radius:999px;white-space:nowrap
+}
+.scene-bar .spacer{flex:1}
+.pill{
+  font:inherit;font-size:11.5px;font-weight:700;color:#d7efec;cursor:pointer;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
+  padding:5px 11px;border-radius:999px;transition:background .18s,border-color .18s;
+  display:inline-flex;align-items:center;gap:5px
+}
+.pill:hover{background:rgba(255,255,255,.14)}
+.scene.day .scene-bar .count{color:#37676d;border-color:rgba(15,90,99,.22)}
+.scene.day .pill{color:#175a63;background:rgba(255,255,255,.7);border-color:rgba(15,90,99,.18)}
+
+.floor{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;position:relative;z-index:2}
+@media(min-width:520px){.floor{grid-template-columns:repeat(3,1fr)}}
+
+.room{
+  position:relative;display:block;width:100%;aspect-ratio:1.16/1;
+  border:0;padding:0;cursor:pointer;overflow:hidden;border-radius:13px;
+  background:linear-gradient(180deg,#f7e6c6 0%,#efd6ac 58%,#d9b98a 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 6px 14px rgba(4,20,24,.28);
+  transition:transform .2s ease,box-shadow .2s ease;
+  text-align:initial;
+}
+.room:hover{transform:translateY(-2px)}
+.room:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.room .glass{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.28) 0 1px,transparent 1px 26px),
+    linear-gradient(180deg,rgba(255,255,255,.35),transparent 26%);
+}
+.room .lamp{
+  position:absolute;top:9px;left:24%;right:24%;height:3px;border-radius:3px;
+  background:#fff3cf;box-shadow:0 0 16px 7px rgba(255,208,128,.55)
+}
+.room .desk{position:absolute;left:14%;right:14%;bottom:29%;height:7px;border-radius:3px;background:#8d5f38;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.room .desk::before,.room .desk::after{content:"";position:absolute;top:7px;width:4px;height:13px;background:#7a5030;border-radius:0 0 2px 2px}
+.room .desk::before{left:6px}.room .desk::after{right:6px}
+.room .screen{position:absolute;bottom:calc(29% + 7px);left:50%;transform:translateX(-50%);width:22px;height:14px;border-radius:2px;background:#2b3f45;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.room .chair{position:absolute;bottom:18%;left:50%;transform:translateX(-50%);width:17px;height:9px;border-radius:5px;background:#33484d;opacity:.85}
+.room .plant{position:absolute;right:9px;bottom:30%;width:9px;height:16px;border-radius:50% 50% 40% 40%;background:linear-gradient(180deg,#4f8b5a,#2f6440)}
+.room .plant::after{content:"";position:absolute;bottom:-4px;left:1px;right:1px;height:5px;border-radius:0 0 3px 3px;background:#a9703f}
+.room .wall{position:absolute;top:26%;left:50%;transform:translateX(-50%);color:#9a7442;opacity:.5;display:block}
+.room .wall svg{display:block}
+.scene.day .room .wall{color:#b28a55;opacity:.45}
+.room .num{
+  position:absolute;top:7px;right:7px;min-width:20px;height:20px;padding:0 5px;
+  display:grid;place-items:center;border-radius:999px;font-size:11px;font-weight:800;
+  color:#0a2f36;background:rgba(255,255,255,.82);box-shadow:0 2px 6px rgba(0,0,0,.16)
+}
+.room .plate{
+  position:absolute;left:0;right:0;bottom:0;padding:6px 9px 7px;
+  background:linear-gradient(0deg,rgba(6,26,30,.94),rgba(6,26,30,.62) 70%,rgba(6,26,30,0));
+  display:flex;flex-direction:column;gap:1px;text-align:start
+}
+.room .plate b{color:#fff;font-size:12.5px;font-weight:800;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.room .plate span{color:#bcd9d6;font-size:9.5px;font-weight:600;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.room[aria-selected="true"]{
+  box-shadow:inset 0 0 0 2px var(--accent),0 10px 24px rgba(47,182,166,.34)
+}
+.room[aria-selected="true"] .plate{background:linear-gradient(0deg,rgba(11,92,99,.97),rgba(11,92,99,.7) 70%,rgba(11,92,99,0))}
+.room[aria-selected="true"] .num{background:var(--accent);color:#04282c}
+
+.scene.day .room{background:linear-gradient(180deg,#fff8ea 0%,#f4e4c6 60%,#e3cba5 100%)}
+.scene.day .room .lamp{background:#fff;box-shadow:0 0 12px 5px rgba(255,215,150,.45)}
+
+/* ---- selected project panel ---- */
+.panel{
+  margin-top:13px;background:var(--card);border-radius:22px;padding:16px 16px 15px;
+  box-shadow:0 12px 30px rgba(11,58,64,.1);border:1px solid #e6f0ef;
+  animation:pop .28s ease
+}
+@keyframes pop{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+.panel .kicker{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--muted);font-weight:700}
+.panel .kicker .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.panel h2{margin:6px 0 1px;font-size:21px;font-weight:800;color:var(--petrol)}
+.panel .en{margin:0 0 9px;font-size:11.5px;color:#8aa1a5;font-weight:700;letter-spacing:.3px}
+.panel p.desc{margin:0 0 14px;font-size:14px;line-height:1.65;color:#3c5a5f;font-weight:600}
+.open{
+  display:flex;align-items:center;justify-content:center;gap:9px;width:100%;
+  padding:14px 16px;border:0;border-radius:15px;cursor:pointer;text-decoration:none;
+  background:linear-gradient(135deg,var(--petrol-2),var(--petrol));color:#fff;
+  font-size:15.5px;font-weight:800;box-shadow:0 10px 22px rgba(15,90,99,.28);
+  transition:transform .15s ease,box-shadow .15s ease
+}
+.open:hover{transform:translateY(-1px);box-shadow:0 13px 26px rgba(15,90,99,.34)}
+.open:active{transform:scale(.99)}
+.open svg{flex:none}
+.panel .link{margin:9px 0 0;font-size:10.5px;color:#9db0b3;direction:ltr;text-align:center;word-break:break-all;font-weight:600}
+
+/* ---- rooms directory ---- */
+.guide{margin-top:13px;background:var(--card);border-radius:22px;padding:14px 12px 8px;border:1px solid #e6f0ef;box-shadow:0 12px 30px rgba(11,58,64,.08)}
+.guide h2{margin:0 4px 8px;font-size:13px;font-weight:800;color:var(--petrol);display:flex;align-items:center;gap:7px}
+.guide h2 small{font-size:10.5px;color:#9db0b3;font-weight:700}
+.guide ol{list-style:none;margin:0;padding:0}
+.guide li button{
+  display:flex;align-items:center;gap:10px;width:100%;padding:10px 8px;border:0;
+  background:transparent;border-radius:13px;cursor:pointer;font:inherit;color:var(--ink);
+  text-align:start;transition:background .16s
+}
+.guide li button:hover{background:#f2f8f7}
+.guide li button[aria-selected="true"]{background:#e7f4f2}
+.guide .n{
+  flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:9px;
+  background:#eaf3f2;color:var(--petrol);font-size:12px;font-weight:800
+}
+.guide li button[aria-selected="true"] .n{background:var(--petrol);color:#fff}
+.guide .t{flex:1;min-width:0;display:flex;flex-direction:column}
+.guide .t b{font-size:13.5px;font-weight:800}
+.guide .t span{font-size:10.5px;color:#93a9ac;font-weight:600}
+.guide .chev{flex:none;color:#a9bec1}
+html[dir=ltr] .guide .chev{transform:rotate(180deg)}
+
+footer{margin-top:18px;text-align:center;font-size:10.5px;color:#9db0b3;font-weight:600;line-height:1.8}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="brand"><img src="hospital.jpg" alt="مستشفى العربي — Elaraby Hospital"></div>
+
+  <div class="headline">
+    <div class="badge" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 21V8.5L12 3l9 5.5V21"/><path d="M3 21h18"/><path d="M9 21v-6h6v6"/><path d="M8 11h2M14 11h2"/>
+      </svg>
+    </div>
+    <div>
+      <h1 id="title">مكتب المشاريع</h1>
+      <p id="subtitle">كل مشروع ليه أوضة، وكل أوضة ليها روابطها.</p>
+    </div>
+  </div>
+
+  <section class="scene" id="scene" aria-label="مكتب المشاريع">
+    <div class="scene-bar">
+      <span class="count" id="count">٦ أوض</span>
+      <span class="spacer"></span>
+      <button class="pill" id="langBtn" type="button">English</button>
+      <button class="pill" id="themeBtn" type="button">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <span id="themeLabel">ليل</span>
+      </button>
+    </div>
+    <div class="floor" id="floor" role="listbox" aria-label="أوض المشاريع"></div>
+  </section>
+
+  <section class="panel" id="panel" aria-live="polite"></section>
+
+  <section class="guide">
+    <h2 id="guideTitle">دليل الأوض <small id="guideCount">٦ مشاريع</small></h2>
+    <ol id="guide"></ol>
+  </section>
+
+  <footer id="footer">تصميم وتطوير محمد طه — جميع الحقوق محفوظة</footer>
+</div>
+
+<script>
+const PROJECTS = [
+  {
+    ar:"حجز المناظير", en:"Endoscopy Booking",
+    dAr:"حجز المرضى على غرف المناظير ومتابعة حالة كل حالة لحظة بلحظة.",
+    dEn:"Patient booking across the endoscopy rooms with live case status.",
+    url:"https://mohamedtaha21292.github.io/endoscopy-booking/",
+    icon:`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/><path d="M9 15.5l2 2 4-4"/></svg>`,
+  },
+  {
+    ar:"معدات الوحدة", en:"Unit Equipment",
+    dAr:"جرد أجهزة الوحدة، حالة كل جهاز، ومكانه في أي أوضة.",
+    dEn:"Unit equipment inventory with each device's status and location.",
+    url:"https://mohamedtaha21292.github.io/endoscopy-equipment/",
+    icon:`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="12" rx="2"/><path d="M9 20h6M12 16v4"/><path d="M9 9h6"/></svg>`,
+  },
+  {
+    ar:"ERCP", en:"ERCP",
+    dAr:"متابعة حالات ERCP ومستلزماتها وصلاحية الأصناف الغالية.",
+    dEn:"ERCP cases, consumables and expiry tracking for the costly items.",
+    url:"https://mohamedtaha21292.github.io/endoscopy-ercp/",
+    icon:`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2.5-7 3.5 14 3-7h7"/></svg>`,
+  },
+  {
+    ar:"إدارة الوحدة", en:"Unit Management",
+    dAr:"تقارير الوحدة وأرقام الحالات والمضاعفات في صفحة واحدة.",
+    dEn:"Unit reports with case and complication numbers in one place.",
+    url:"https://mohamedtaha21292.github.io/unit-management/",
+    icon:`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>`,
+  },
+  {
+    ar:"حجز العمليات", en:"OR Booking",
+    dAr:"ليستة العمليات اليومية، حجز الغرف، وليستة كل استشاري.",
+    dEn:"Daily operating-room list, room booking and each consultant's cases.",
+    url:"https://mohamedtaha21292.github.io/or-booking-list/",
+    icon:`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>`,
+  },
+  {
+    ar:"ملفات الزملاء", en:"Staff Profile",
+    dAr:"بيانات فريق الوحدة، الملاحظات، والمتابعة اليومية.",
+    dEn:"Team profiles, notes and day-to-day follow-up.",
+    url:"https://mohamedtaha21292.github.io/staff-profile/",
+    icon:`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M17 5.5a3 3 0 0 1 0 5.8M18.5 20c0-2.2-.8-3.9-2.2-5"/></svg>`,
+  }
+];
+
+const AR_DIGITS = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+const num = (n, ar) => ar ? String(n).split("").map(d => AR_DIGITS[+d]).join("") : String(n);
+
+const qs = new URLSearchParams(location.search);
+const state = { lang: qs.get("lang") === "en" ? "en" : "ar", night: qs.get("theme") !== "day", selected: 0 };
+const $ = id => document.getElementById(id);
+
+const T = {
+  ar:{ title:"مكتب المشاريع", sub:"كل مشروع ليه أوضة، وكل أوضة ليها روابطها.",
+       rooms:n=>`${num(n,true)} أوض`, room:n=>`أوضة ${num(n,true)}`,
+       guide:"دليل الأوض", guideSub:n=>`${num(n,true)} مشاريع`, open:"افتح المشروع",
+       theme:"ليل", day:"نهار", lang:"English", footer:"تصميم وتطوير محمد طه — جميع الحقوق محفوظة" },
+  en:{ title:"Projects Office", sub:"Every project has a room, and every room has its links.",
+       rooms:n=>`${n} rooms`, room:n=>`Room ${n}`,
+       guide:"Rooms directory", guideSub:n=>`${n} projects`, open:"Open project",
+       theme:"Night", day:"Day", lang:"العربية", footer:"Designed & developed by Mohamed Taha — All rights reserved" }
+};
+
+function render(){
+  const ar = state.lang === "ar";
+  const t = T[state.lang];
+  document.documentElement.lang = ar ? "ar" : "en";
+  document.documentElement.dir = ar ? "rtl" : "ltr";
+
+  $("title").textContent = t.title;
+  $("subtitle").textContent = t.sub;
+  $("count").textContent = t.rooms(PROJECTS.length);
+  $("guideTitle").childNodes[0].nodeValue = t.guide + " ";
+  $("guideCount").textContent = t.guideSub(PROJECTS.length);
+  $("themeLabel").textContent = state.night ? t.theme : t.day;
+  $("langBtn").textContent = t.lang;
+  $("footer").textContent = t.footer;
+
+  const floor = $("floor");
+  floor.innerHTML = "";
+  PROJECTS.forEach((p, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "room";
+    b.setAttribute("role", "option");
+    b.setAttribute("aria-selected", i === state.selected ? "true" : "false");
+    b.setAttribute("aria-label", `${p.ar} — ${p.en}`);
+    b.innerHTML = `
+      <span class="glass"></span>
+      <span class="wall" aria-hidden="true">${p.icon}</span>
+      <span class="lamp"></span>
+      <span class="screen"></span>
+      <span class="desk"></span>
+      <span class="chair"></span>
+      <span class="plant"></span>
+      <span class="num">${num(i + 1, ar)}</span>
+      <span class="plate"><b>${ar ? p.ar : p.en}</b><span>${ar ? p.en : p.ar}</span></span>`;
+    b.addEventListener("click", () => select(i));
+    floor.appendChild(b);
+  });
+
+  const guide = $("guide");
+  guide.innerHTML = "";
+  PROJECTS.forEach((p, i) => {
+    const li = document.createElement("li");
+    const b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("aria-selected", i === state.selected ? "true" : "false");
+    b.innerHTML = `<span class="n">${num(i + 1, ar)}</span>
+      <span class="t"><b>${ar ? p.ar : p.en}</b><span>${ar ? p.en : p.ar}</span></span>
+      <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>`;
+    b.addEventListener("click", () => select(i));
+    li.appendChild(b);
+    guide.appendChild(li);
+  });
+
+  renderPanel();
+}
+
+function renderPanel(){
+  const ar = state.lang === "ar";
+  const t = T[state.lang];
+  const p = PROJECTS[state.selected];
+  $("panel").innerHTML = `
+    <div class="kicker"><span class="dot"></span>${t.room(state.selected + 1)}</div>
+    <h2>${ar ? p.ar : p.en}</h2>
+    <p class="en">${ar ? p.en : p.ar}</p>
+    <p class="desc">${ar ? p.dAr : p.dEn}</p>
+    <a class="open" href="${p.url}" target="_blank" rel="noopener">
+      <span>${t.open}</span>
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>
+    </a>
+    <p class="link">${p.url.replace(/^https?:\/\//,"")}</p>`;
+}
+
+function select(i){
+  state.selected = i;
+  document.querySelectorAll(".room").forEach((el, k) => el.setAttribute("aria-selected", k === i ? "true" : "false"));
+  document.querySelectorAll(".guide li button").forEach((el, k) => el.setAttribute("aria-selected", k === i ? "true" : "false"));
+  renderPanel();
+  $("panel").style.animation = "none";
+  void $("panel").offsetWidth;
+  $("panel").style.animation = "";
+}
+
+$("langBtn").addEventListener("click", () => { state.lang = state.lang === "ar" ? "en" : "ar"; render(); });
+$("themeBtn").addEventListener("click", () => {
+  state.night = !state.night;
+  $("scene").classList.toggle("day", !state.night);
+  $("themeLabel").textContent = state.night ? T[state.lang].theme : T[state.lang].day;
+});
+if(!state.night) $("scene").classList.add("day");
+render();
+</script>
+</body>
+</html>
