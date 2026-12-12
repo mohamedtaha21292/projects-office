@@ -131,7 +131,7 @@ a.room{text-decoration:none;color:inherit;cursor:pointer}
 footer{margin-top:20px;text-align:center;font-size:10.5px;color:#9db0b3;font-weight:600;line-height:1.9}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-.room-wrap{position:relative;min-width:0}.room-wrap>a{height:100%}.room-wrap>.pen{position:absolute;z-index:2;inset-inline-end:6px;top:6px;width:34px;height:34px;border-radius:50%;border:1px solid #aed6d1;background:#f0fcfb;color:#07545c;font-size:17px;cursor:pointer}.add-room{font:inherit;color:#d8f4ef;min-height:115px;justify-content:center;align-items:center;gap:5px;border:1px dashed #64a6a4;cursor:pointer}.add-room strong{font-size:30px;line-height:1}.scene.day .add-room{color:#0f5a63}.room .placeholder{height:105px;width:100%;display:grid;place-items:center;font-size:42px;color:#50a89f}.reset{margin:12px 4px 2px;cursor:pointer}
+.room-wrap{position:relative;min-width:0}.room-wrap>a{height:100%}.room-wrap>.pen{position:absolute;z-index:2;inset-inline-end:6px;top:6px;width:34px;height:34px;border-radius:50%;border:1px solid #aed6d1;background:#f0fcfb;color:#07545c;font-size:17px;cursor:pointer}.add-room{font:inherit;color:#d8f4ef;min-height:115px;justify-content:center;align-items:center;gap:5px;border:1px dashed #64a6a4;cursor:pointer}.add-room strong{font-size:30px;line-height:1}.scene.day .add-room{color:#0f5a63}.room .placeholder{height:105px;width:100%;display:grid;place-items:center;font-size:42px;color:#50a89f}
 #editor{width:min(calc(100% - 24px),440px);max-height:calc(100dvh - 24px);padding:18px;border:1px solid #bfdeda;border-radius:20px;color:#103d42;background:#f7fcfb;box-shadow:0 10px 38px #072c3259}#editor::backdrop{background:#08262cb3}#editor h2{margin:0 0 2px}#editor p{margin:0 0 10px;font-size:12px}#editor label{display:block;font-size:12px;margin-top:8px}#editor input{display:block;width:100%;border:1px solid #9fcdca;border-radius:10px;font:inherit;font-size:16px;padding:7px 9px;margin-top:2px;background:white;color:#103d42}#editor menu{display:flex;flex-wrap:wrap;padding:0;margin:13px 0 0;gap:6px}#editor button{font:inherit;font-size:13px;min-height:38px;padding:5px 12px;border:1px solid #a8d1cd;border-radius:10px;color:#0f5a63;background:white;cursor:pointer}#editor [type=submit]{background:#0f6269;color:white}#editor #remove{color:#9c3332}#editor #editError{color:#a32e29;margin-top:6px}.pill .sun{display:none}.pill.to-day .sun{display:inline}.pill.to-day .moon{display:none}
 .title-line{display:flex;align-items:center;gap:8px;justify-content:center}.title-line h1{margin:0}.headline .title-line .badge{display:grid;flex:0 0 32px;width:32px;height:32px;border-radius:10px}.title-line .badge svg{width:21px;height:21px}
 </style>
@@ -154,7 +154,6 @@ footer{margin-top:20px;text-align:center;font-size:10.5px;color:#9db0b3;font-wei
  .room-wrap>.pen{top:4px;inset-inline-end:4px;width:29px;height:29px;font-size:15px}
  .add-room{min-height:40px;flex-direction:row;align-items:center;gap:7px;padding:3px;font-size:12px}
  .add-room strong{font-size:18px}
- .reset{margin:6px 1px 0;min-height:29px;padding:3px 9px;line-height:1.35}
  footer{margin-top:7px;font-size:10px;line-height:1.55}
 }
 </style>
@@ -218,7 +217,6 @@ footer{margin-top:20px;text-align:center;font-size:10.5px;color:#9db0b3;font-wei
         <span class="plate"><b>ملفات الزملاء</b><i>Staff Profile</i></span>
       </a>
     </div>
-    <button class="pill reset" id="resetBtn" type="button"></button>
   </section>
 
   <footer id="footer">تصميم وتطوير محمد طه — جميع الحقوق محفوظة</footer>
@@ -251,7 +249,7 @@ const copyDefaults=()=>defaults.map(o=>({...o}));
 const link=v=>{try{const t=String(v).trim();if(!/^https?:\/\//i.test(t))return '';const u=new URL(t);return ['https:','http:'].includes(u.protocol)&&!u.username&&!u.password?u.href:''}catch{return ''}};
 let rooms=copyDefaults(), editing=-1;
 try{const stored=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(stored))rooms=stored.filter(r=>r&&link(r.url)&&typeof r.ar==='string'&&typeof r.en==='string'&&(r.slot===null||Number.isInteger(r.slot)&&!!assets[r.slot])).map(normalize).sort((a,b)=>orderOf(a)-orderOf(b));}catch{}
-const L={ar:{add:'أضف أوضة',edit:'تعديل الأوضة',note:'الحفظ في المتصفح ده فقط حالياً.',ar:'الاسم العربي',en:'الاسم بالإنجليزي',url:'رابط المشروع',save:'حفظ',cancel:'إلغاء',remove:'مسح الأوضة',confirm:'تمسح الأوضة دي؟',reset:'رجّع الأصل',confirmReset:'ترجّع الأوض الست الأصلية وتمسح التعديلات؟',invalid:'اكتب الاسمين ورابط يبدأ بـ https:// أو http://.',storeError:'المتصفح ماقدرش يحفظ التعديل.'},en:{add:'Add room',edit:'Edit room',note:'Currently saved in this browser only.',ar:'Arabic name',en:'English name',url:'Project URL',save:'Save',cancel:'Cancel',remove:'Delete room',confirm:'Delete this room?',reset:'Restore original rooms',confirmReset:'Restore the six original rooms and discard edits?',invalid:'Enter both names and a link starting with https:// or http://.',storeError:'This browser could not save your edit.'}};
+const L={ar:{add:'أضف أوضة',edit:'تعديل الأوضة',note:'الحفظ في المتصفح ده فقط حالياً.',ar:'الاسم العربي',en:'الاسم بالإنجليزي',url:'رابط المشروع',save:'حفظ',cancel:'إلغاء',remove:'مسح الأوضة',confirm:'تمسح الأوضة دي؟',invalid:'اكتب الاسمين ورابط يبدأ بـ https:// أو http://.',storeError:'المتصفح ماقدرش يحفظ التعديل.'},en:{add:'Add room',edit:'Edit room',note:'Currently saved in this browser only.',ar:'Arabic name',en:'English name',url:'Project URL',save:'Save',cancel:'Cancel',remove:'Delete room',confirm:'Delete this room?',invalid:'Enter both names and a link starting with https:// or http://.',storeError:'This browser could not save your edit.'}};
 const labels=()=>L[state.lang];
 const node=(tag,c,txt='')=>{const e=document.createElement(tag);e.className=c;e.textContent=txt;return e};
 function setRooms(next){try{localStorage.setItem(KEY,JSON.stringify(next))}catch{$('editError').textContent=labels().storeError;return false}rooms=next;paint();return true}
@@ -271,12 +269,10 @@ function renderGrid(ar){
    const pen=node('button','pen','✎');pen.type='button';pen.setAttribute('aria-label',l.edit+': '+name);pen.addEventListener('click',()=>openEdit(i));tile.append(a,pen);f.append(tile);
  });
  const add=node('button','room add-room');add.type='button';add.append(node('strong','','+'),node('span','',l.add));add.addEventListener('click',()=>openEdit(-1));f.append(add);
- $('resetBtn').textContent=l.reset;$('resetBtn').hidden=JSON.stringify(rooms)===JSON.stringify(defaults);
 }
 $('editForm').addEventListener('submit',e=>{e.preventDefault();const url=link($('roomUrl').value),ar=$('arName').value.trim(),en=$('enName').value.trim();if(!url||!ar||!en){$('editError').textContent=labels().invalid;return}const next=rooms.slice(),item={slot:rooms[editing]?.slot??null,ar,en,url};if(editing<0)next.push(item);else next[editing]=item;if(setRooms(next))$('editor').close();});
 $('cancelBtn').onclick=()=>$('editor').close();
 $('remove').onclick=()=>{if(editing>=0&&confirm(labels().confirm)&&setRooms(rooms.filter((_,i)=>i!==editing)))$('editor').close()};
-$('resetBtn').onclick=()=>{if(confirm(labels().confirmReset)&&!setRooms(copyDefaults()))alert(labels().storeError)};
 function paint(){
  const ar=state.lang==="ar",t=T[state.lang];
  document.documentElement.lang=ar?"ar":"en";
