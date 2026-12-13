@@ -157,6 +157,15 @@ footer{margin-top:20px;text-align:center;font-size:10.5px;color:#9db0b3;font-wei
  footer{margin-top:7px;font-size:10px;line-height:1.55}
 }
 </style>
+<style>
+.headline{position:relative;--portraitWidth:122px;--portraitHeight:151px}
+.headline[style*="--new-portrait"]::after{background-image:var(--new-portrait)}
+.photo-edit{position:absolute;inset-inline-end:4px;top:3px;box-sizing:content-box;width:var(--portraitWidth);height:var(--portraitHeight);padding:0;border:2px solid transparent;border-radius:22px;background:transparent;cursor:pointer}
+.photo-edit:focus-visible{outline:3px solid #14707c;outline-offset:2px}
+.photo-edit span{position:absolute;inset-inline-end:4px;bottom:4px;display:grid;place-items:center;width:25px;height:25px;border:1px solid #b7ddd8;border-radius:50%;background:#f6fffd;color:#07545c;box-shadow:0 1px 5px #08252b60}
+.photo-edit:disabled{cursor:wait}
+@media(max-width:480px){.headline{--portraitWidth:96px;--portraitHeight:114px}.photo-edit{top:2px;border-radius:17px}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -173,6 +182,8 @@ footer{margin-top:20px;text-align:center;font-size:10.5px;color:#9db0b3;font-wei
       <p class="credit-role" dir="ltr">H.N - Endoscopy</p>
     </div>
     
+    <button type="button" class="photo-edit" id="photoEdit" aria-label="غيّر صورة البروفايل" title="غيّر صورة البروفايل"><span aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14 5 5 5M5 19l4-1L20 7a2 2 0 0 0-3-3L6 15l-1 4Z"/></svg></span></button>
+    <input type="file" id="photoFile" accept="image/*" hidden>
   </div>
 
   <section class="scene" id="scene" aria-label="مكتب المشاريع">
@@ -282,10 +293,33 @@ function paint(){
  $("themeLabel").textContent=state.night?t.day:t.theme;
  $("themeBtn").classList.toggle('to-day',state.night);
  $("langBtn").textContent=t.lang;$("footer").textContent=t.footer;
+ const photoLabel=ar?"غيّر صورة البروفايل":"Change profile photo";$("photoEdit").title=photoLabel;$("photoEdit").setAttribute("aria-label",photoLabel);
  renderGrid(ar);
 }
 $("langBtn").addEventListener("click",()=>{state.lang=state.lang==="ar"?"en":"ar";paint();});
 $("themeBtn").addEventListener("click",()=>{state.night=!state.night;$("scene").classList.toggle("day",!state.night);paint();});
+const photoKey="po_profile_photo_v1",photoEdit=$("photoEdit"),photoFile=$("photoFile"),photoHeader=photoEdit.closest(".headline");
+function showPortrait(photo){if(/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(photo||""))photoHeader.style.setProperty("--new-portrait",`url("${photo}")`)}
+try{showPortrait(localStorage.getItem(photoKey))}catch{}
+photoEdit.addEventListener("click",()=>photoFile.click());
+photoFile.addEventListener("change",async()=>{
+ const file=photoFile.files?.[0];photoFile.value="";if(!file||photoEdit.disabled)return;
+ photoEdit.disabled=true;const ar=state.lang==="ar";let preview;
+ try{
+  if(file.size>40*1024*1024)throw new Error("large");
+  preview=URL.createObjectURL(file);const image=new Image();image.src=preview;await image.decode();
+  const w=image.naturalWidth,h=image.naturalHeight;if(!w||!h)throw new Error("invalid");
+  const canvas=document.createElement("canvas");const ratio=122/151;
+  const cropW=Math.min(w,h*ratio),cropH=Math.min(h,w/ratio);
+  canvas.height=Math.max(1,Math.min(520,Math.round(cropH)));canvas.width=Math.max(1,Math.round(canvas.height*ratio));
+  const ctx=canvas.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.drawImage(image,(w-cropW)/2,(h-cropH)/2,cropW,cropH,0,0,canvas.width,canvas.height);
+  const result=canvas.toDataURL("image/jpeg",.84);if(!result.startsWith("data:image/jpeg;base64,"))throw new Error("invalid");
+  try{localStorage.setItem(photoKey,result)}catch{alert(ar?"المتصفح ماقدرش يحفظ الصورة. الصورة القديمة ما اتغيّرتش.":"This browser couldn't save the photo. The previous photo was kept.");return}
+  showPortrait(result);
+ }catch{alert(ar?"الصورة ما اتفتحتش. جرّب صورة JPEG أو PNG أقل من ٤٠ ميجابايت.":"The photo couldn't be opened. Try a JPEG or PNG under 40 MB.")}
+ finally{if(preview)URL.revokeObjectURL(preview);photoEdit.disabled=false}
+});
 if(!state.night)$("scene").classList.add("day");
 paint();
 </script>
